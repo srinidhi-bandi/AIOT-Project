@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Smart Library – AI Assistant</title>
+
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+  <h2 class="title">SMART LIBRARY – AI ASSISTANT</h2>
+  <p class="subtitle">Helping students choose the best time to visit</p>
+
+  <!-- AI BOX -->
+  <div class="ai-box">
+    <span id="statusChip" class="status-chip">LIVE STATUS</span>
+    <div class="ai-title">AI RECOMMENDATION</div>
+    <div id="verdict" class="ai-main">--</div>
+    <div id="explanation" class="ai-desc">--</div>
+    <div class="small">
+      Predicted occupancy (next 30 min):
+      <b id="prediction">--</b><br>
+      Updated at <span id="updatedTime">--</span>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- METRICS -->
+  <div class="metrics-grid">
+    <div class="metric">
+      <div class="metric-label">Occupancy</div>
+      <div id="occupancy" class="metric-value">--</div>
+    </div>
+    <div class="metric">
+      <div class="metric-label">SEQI</div>
+      <div id="seqi" class="metric-value">--</div>
+    </div>
+    <div class="metric">
+      <div class="metric-label">Temperature</div>
+      <div id="temperature" class="metric-value">--</div>
+    </div>
+    <div class="metric">
+      <div class="metric-label">Humidity</div>
+      <div id="humidity" class="metric-value">--</div>
+    </div>
+    <div class="metric">
+      <div class="metric-label">Lighting</div>
+      <div id="lighting" class="metric-value">--</div>
+    </div>
+  </div>
+
+  <!-- CAMERA STATUS -->
+  <div id="cameraStatus" class="camera-box">📷 CAMERA OFF</div>
+  <p id="cameraVerified" class="verified"></p>
+  <p class="small center">
+    Peak occupancy today: <b id="peakToday">--</b>
+  </p>
+
+  <div class="divider"></div>
+
+  <!-- CHART -->
+  <h4 class="chart-title">LIBRARY OCCUPANCY PATTERN (TODAY)</h4>
+  <canvas id="occupancyChart" height="120"></canvas>
+
+  <p class="footer">
+    Camera-based people counting is used only as a verification layer (prototype).
+  </p>
+
+  <script src="/static/script.js"></script>
+</body>
+</html>
